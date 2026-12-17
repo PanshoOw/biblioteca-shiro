@@ -9,7 +9,7 @@ El proyecto integra tecnologías avanzadas de desarrollo frontend, gestión cent
 - **Asignatura:** Desarrollo Frontend II
 - **Sigla:** PFY2202
 - **Evaluación:** Examen Final Transversal (EFT)
-- **Desarrollador:** Francisco (PanshoOw)
+- **Desarrollador:** Francisco Villarzú Miraglia
 
 ## Enlaces del proyecto
 
