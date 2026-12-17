@@ -1,0 +1,96 @@
+name: Calidad y despliegue
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biblioteca-shiro
+  cancel-in-progress: true
+
+jobs:
+  validacion:
+    name: Validación y pruebas
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Obtener código fuente
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24.21.0'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar ESLint
+        run: npm run lint
+
+      - name: Ejecutar Jest y comprobar cobertura
+        run: npm run test:coverage
+
+      - name: Instalar Cypress
+        run: npx cypress install
+
+      - name: Ejecutar pruebas end-to-end
+        uses: cypress-io/github-action@v7
+        with:
+          install: false
+          start: npm run dev:e2e
+          wait-on: 'http://localhost:5173'
+          browser: electron
+
+      - name: Comprobar cobertura end-to-end
+        run: npm run coverage:e2e
+
+      - name: Guardar informe de Jest
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura-jest
+          path: coverage/
+
+      - name: Guardar informe de Cypress
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura-cypress
+          path: coverage-e2e/
+
+      - name: Auditar dependencias de producción
+        run: npm audit --omit=dev
+
+      - name: Compilar aplicación
+        run: npm run build
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Preparar aplicación para publicación
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/
+
+  despliegue:
+    name: Publicar en GitHub Pages
+    needs: validacion
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publicar Biblioteca Shiro
+        id: deployment
+        uses: actions/deploy-pages@v5

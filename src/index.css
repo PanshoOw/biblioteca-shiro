@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+body {
+  background: #faf6ec;
+  color: #162e43;
+}
+
+:focus-visible {
+  outline: 3px solid #c48129;
+  outline-offset: 4px;
+}
+
+/* Portada decorativa de la biblioteca */
+
+.portada {
+  background: linear-gradient(
+    90deg,
+    #592531 5%,
+    #8b3943 7%,
+    #772e3a 10%
+  );
+
+  border-radius: 6px 3px 3px 6px;
+
+  box-shadow:
+    4px 4px #ebddbd,
+    7px 7px #592531,
+    12px 20px 35px #162e4330;
+
+  outline: 1px solid #e5c58b;
+  outline-offset: -18px;
+}
