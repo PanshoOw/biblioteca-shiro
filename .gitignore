@@ -40,5 +40,3 @@ cypress/downloads/
 # Cypress y cobertura end-to-end
 coverage-e2e/
 .nyc_output/
-cypress/screenshots/
-cypress/videos/
